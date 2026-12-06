@@ -668,6 +668,12 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
 .unit { background: #4A0D15 url("velvet.webp") center / 360px auto !important; border: 1px solid #C9A257 !important; }
 .unit .n { color: #F6DC97 !important; }
 .unit .u { color: #E8C979 !important; }
+
+.closing-couple { position: relative; width: clamp(180px, 52vw, 240px); margin-bottom: 4px; }
+.closing-couple::before { content: ""; position: absolute; left: 50%; top: 52%; width: 150%; aspect-ratio: 1; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(232,201,121,.38), rgba(232,201,121,.12) 55%, transparent); border-radius: 50%; z-index: -1; }
+.closing-couple::after { content: ""; position: absolute; left: 8%; right: 8%; bottom: -2px; height: 14px; background: radial-gradient(closest-side, rgba(74,13,21,.28), transparent); z-index: -1; }
+.closing-couple img { width: 100%; height: auto; display: block; }
+.closing .wrap { padding-top: clamp(70px, 16vw, 120px) !important; }
 </style>
 </head>
 <body>
@@ -803,13 +809,6 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
     </div>
   </section>
 
-  <section class="couple-sec" aria-hidden="true">
-    <div class="hero-ground" aria-hidden="true">
-      <div class="couple"><img src="couple.webp" alt="" aria-hidden="true" width="600" height="725" loading="eager"></div>
-      <div class="corner"><div class="sway"><img src="corner-br.svg" alt="" aria-hidden="true" width="275" height="230" loading="eager"></div></div>
-    </div>
-  </section>
-
   <section class="verse lattice on-dark" aria-label="Verse">
     <div class="wrap">
       <span class="orn" aria-hidden="true" style="width:min(160px,50%)"><svg viewBox="0 0 240 18"><use href="#orn"></use></svg></span>
@@ -918,7 +917,8 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
       <div class="cl cl-r"><div class="sway"><img src="floral-left.svg" alt="" aria-hidden="true" width="260" height="262" loading="lazy"></div></div>
     </div>
     <div class="wrap">
-      <p class="script reveal" style="--d:0">With love, we await your gracious presence</p>
+      <div class="closing-couple reveal" aria-hidden="true" style="--d:0"><img src="couple2.webp" alt="" width="190" height="183" loading="lazy"></div>
+      <p class="script reveal" style="--d:1">With love, we await your gracious presence</p>
       <span class="orn reveal" aria-hidden="true" style="--d:1;width:min(180px,50%)"><svg viewBox="0 0 240 18"><use href="#orn"></use></svg></span>
     </div>
   </section>
