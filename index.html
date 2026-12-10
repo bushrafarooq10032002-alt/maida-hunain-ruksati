@@ -987,8 +987,7 @@ var RUKSATI_MAP_URL = 'https://www.google.com/maps/search/?api=1&query=Maan%20Ho
     var ov = document.getElementById('opening-video');
     /* let the flowers light up, then hold on the closed doors until the guest taps */
     if (ov) {
-      ov.addEventListener('timeupdate', function () { if (!opened && ov.currentTime >= 1.9) ov.pause(); });
-      ov.defaultPlaybackRate = 0.75; ov.playbackRate = 0.75;
+      ov.addEventListener('timeupdate', function () { if (!opened && ov.currentTime >= 2.92) ov.pause(); });
       try { var pp = ov.play(); if (pp && pp.catch) pp.catch(function () {}); } catch (e) {}
     }
     openBtn.addEventListener('click', function () {
@@ -1021,9 +1020,12 @@ var RUKSATI_MAP_URL = 'https://www.google.com/maps/search/?api=1&query=Maan%20Ho
       }
       if (ov && !reduceMotion) {
         ov.addEventListener('ended', finish);
-        ov.playbackRate = 0.6;
-        var p = ov.play(); if (p && p.catch) p.catch(finish);
-        setTimeout(finish, 16000);
+        var go = function () { var p = ov.play(); if (p && p.catch) p.catch(finish); };
+        /* wait until the rest of the clip is buffered so the doors never stutter */
+        if (ov.readyState >= 4) go();
+        else { var started = false; var once = function () { if (!started) { started = true; go(); } };
+          ov.addEventListener('canplaythrough', once); setTimeout(once, 2500); }
+        setTimeout(finish, 18000);
       } else finish();
     });
   } else {
