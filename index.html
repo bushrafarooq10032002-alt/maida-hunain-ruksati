@@ -714,7 +714,7 @@ html.js-reveal .reveal.is-in { opacity: 1; transform: none; }
   <div class="cover-doors" aria-hidden="true">
     <div class="stage">
       <img src="opening-poster.webp" alt="" width="720" height="1280">
-      <video id="opening-video" src="opening.mp4" poster="opening-poster.webp" muted playsinline preload="auto"></video>
+      <video id="opening-video" poster="opening-poster.webp" muted playsinline preload="auto"></video>
     </div>
   </div>
   <div class="cover-content">
@@ -988,18 +988,21 @@ var RUKSATI_MAP_URL = 'https://www.google.com/maps/search/?api=1&query=Maan%20Ho
     /* let the flowers light up, then hold on the closed doors until the guest taps */
     if (ov) {
       ov.addEventListener('timeupdate', function () { if (!opened && ov.currentTime >= 1.88) ov.pause(); });
-      try { var pp = ov.play(); if (pp && pp.catch) pp.catch(function () {}); } catch (e) {}
+      /* download the whole clip first, so it never waits on the network mid-opening */
+      var startClip = function (src) {
+        ov.src = src;
+        try { var pp = ov.play(); if (pp && pp.catch) pp.catch(function () {}); } catch (e) {}
+      };
+      try {
+        fetch('opening.mp4').then(function (r) { if (!r.ok) throw 0; return r.blob(); })
+          .then(function (b) { startClip(URL.createObjectURL(b)); })
+          .catch(function () { startClip('opening.mp4'); });
+      } catch (e) { startClip('opening.mp4'); }
     }
     openBtn.addEventListener('click', function () {
       if (opened) return;
       opened = true;
       if (music) music.start();
-      if (engine) {
-        try {
-          engine.burst(window.innerWidth / 2, window.innerHeight / 2);
-          engine.open();
-        } catch (e) {}
-      }
       openBtn.disabled = true;
       cover.classList.add('is-opening');
       root.classList.remove('cover-open');
@@ -1010,6 +1013,8 @@ var RUKSATI_MAP_URL = 'https://www.google.com/maps/search/?api=1&query=Maan%20Ho
         done = true;
         root.classList.add('hero-in');
         cover.classList.add('is-done');
+        /* petals start only after the doors, so the video never has to share the frame budget */
+        if (engine) { try { engine.burst(window.innerWidth / 2, window.innerHeight / 2); engine.open(); } catch (e) {} }
         setTimeout(function () {
           cover.hidden = true;
           cover.setAttribute('aria-hidden', 'true');
