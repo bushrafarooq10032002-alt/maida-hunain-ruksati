@@ -198,7 +198,7 @@ html.js .cover {
 .cover-names .script { text-shadow: 0 2px 10px rgba(40, 0, 6, .55); }
 .cover[hidden] { display: none !important; }
 .cover-doors { position: fixed; inset: 0; z-index: 50; overflow: hidden; display: grid; place-items: center;
-  background: #4A0D15 url("velvet.webp") center / 360px auto; transition: opacity 1.5s ease; }
+  background: #4A0D15 url("velvet.webp") center / 360px auto; transition: opacity .7s ease; }
 .cover-doors::before { content: ""; position: absolute; inset: 0; background: radial-gradient(70% 60% at 50% 50%, transparent, rgba(20,0,4,.6)); }
 .stage { position: relative; width: min(100vw, calc(100svh * 9 / 16)); aspect-ratio: 9 / 16; max-height: 100svh; box-shadow: 0 0 80px rgba(0,0,0,.55); }
 .stage video, .stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -987,7 +987,7 @@ var RUKSATI_MAP_URL = 'https://www.google.com/maps/search/?api=1&query=Maan%20Ho
     var ov = document.getElementById('opening-video');
     /* let the flowers light up, then hold on the closed doors until the guest taps */
     if (ov) {
-      ov.addEventListener('timeupdate', function () { if (!opened && ov.currentTime >= 2.92) ov.pause(); });
+      ov.addEventListener('timeupdate', function () { if (!opened && ov.currentTime >= 1.88) ov.pause(); });
       try { var pp = ov.play(); if (pp && pp.catch) pp.catch(function () {}); } catch (e) {}
     }
     openBtn.addEventListener('click', function () {
@@ -1016,7 +1016,7 @@ var RUKSATI_MAP_URL = 'https://www.google.com/maps/search/?api=1&query=Maan%20Ho
           var h = document.getElementById('hero-title');
           if (h) { try { h.focus({ preventScroll: true }); } catch (e) { h.focus(); } }
           startReveal();
-        }, 1500);
+        }, 700);
       }
       if (ov && !reduceMotion) {
         ov.addEventListener('ended', finish);
@@ -1024,8 +1024,8 @@ var RUKSATI_MAP_URL = 'https://www.google.com/maps/search/?api=1&query=Maan%20Ho
         /* wait until the rest of the clip is buffered so the doors never stutter */
         if (ov.readyState >= 4) go();
         else { var started = false; var once = function () { if (!started) { started = true; go(); } };
-          ov.addEventListener('canplaythrough', once); setTimeout(once, 2500); }
-        setTimeout(finish, 18000);
+          ov.addEventListener('canplaythrough', once); setTimeout(once, 600); }
+        setTimeout(finish, 4500);
       } else finish();
     });
   } else {
